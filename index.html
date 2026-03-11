@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>爱的语言 · 表达版（粉红主题·标准题目）</title>
+    <!-- html2canvas 库用于截图 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* ===== 全局粉红主题 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fef2f7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 2rem 1.5rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #4a3838;
+            line-height: 1.5;
+        }
+
+        .test-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 248, 250, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px -12px rgba(200, 120, 140, 0.3), 0 8px 24px -8px rgba(0,0,0,0.1);
+            padding: 2.5rem 2.2rem;
+            border: 1px solid rgba(230, 170, 180, 0.3);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 350;
+            letter-spacing: 2px;
+            color: #c45d7a;
+            text-align: center;
+            margin: 0 0 0.2rem;
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            text-shadow: 2px 2px 4px rgba(200, 100, 120, 0.15);
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 350;
+            color: #b18a8a;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(220, 150, 160, 0.3);
+            padding-bottom: 1.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== 进度条（浅粉柔和） ===== */
+        .global-progress {
+            background: #fff5f9;
+            border-radius: 60px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid rgba(200, 140, 150, 0.2);
+            box-shadow: inset 0 1px 4px rgba(255,255,255,0.8), 0 6px 12px -6px rgba(150, 80, 90, 0.2);
+        }
+
+        .progress-bar-container {
+            flex: 2;
+            min-width: 200px;
+            height: 28px;
+            background: #f0dbe2;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 6px rgba(150, 80, 90, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f9b7c4, #faa6b9, #fc8eae, #ff7a9e);
+            border-radius: 40px;
+            transition: width 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 0 15px #ffb6c1;
+        }
+
+        .progress-percent {
+            font-weight: 500;
+            color: #a55e6e;
+            background: #fdebf0;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            border: 1px solid #e6b6c2;
+            box-shadow: inset 0 1px 3px white, 0 2px 4px rgba(0,0,0,0.05);
+            min-width: 65px;
+            text-align: center;
+        }
+
+        .progress-text {
+            flex: 0 0 auto;
+            font-weight: 500;
+            color: #a55e6e;
+            background: #fdebf0;
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            border: 1px solid #e6b6c2;
+            box-shadow: inset 0 1px 3px white, 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* ===== 分页控件 ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2rem 0 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            background: #ffffffd9;
+            border: 1px solid #e5b9c4;
+            color: #b26b7c;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 12px -8px rgba(160, 80, 90, 0.3), 0 0 0 1px rgba(255,255,255,0.5) inset;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #ffecf0;
+            border-color: #e09eae;
+            color: #a14d60;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -10px #d98f9f, 0 0 0 1px #fff2f5 inset;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            background: #f5e2e8;
+            border-color: #dbb2bc;
+            box-shadow: none;
+        }
+
+        .share-btn {
+            background: #ffd9e4;
+            border: 1px solid #e5a5b6;
+            color: #b0566b;
+        }
+        .share-btn:hover {
+            background: #ffd0dd;
+            border-color: #e09eae;
+        }
+
+        .page-indicator {
+            font-size: 1.2rem;
+            font-weight: 450;
+            color: #b47081;
+            min-width: 120px;
+            text-align: center;
+            background: #fff2f7;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #f0cad3;
+        }
+
+        /* ===== 题目卡片 ===== */
+        .question-card {
+            background: #ffffffec;
+            backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 15px 30px -12px rgba(190, 110, 130, 0.15), 0 0 0 1px rgba(255, 230, 240, 0.6) inset;
+            border: 1px solid #ffd9e4;
+            transition: all 0.25s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 25px 40px -16px #d68f9f, 0 0 0 1px #ffe1eb inset;
+            background: #ffffff;
+            transform: scale(1.01);
+        }
+
+        .q-num {
+            display: inline-block;
+            background: #fad3df;
+            color: #a1455a;
+            font-weight: 550;
+            font-size: 0.9rem;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: inset 0 1px 4px #fff2f7, 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .option {
+            display: block;
+            position: relative;
+            padding: 1.2rem 1.8rem 1.2rem 4.2rem;
+            margin: 1rem 0;
+            border-radius: 50px;
+            background: #fff9fc;
+            border: 1px solid #fccfdb;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.22rem;
+            line-height: 1.5;
+            word-break: break-word;
+            color: #563f44;
+            box-shadow: 0 4px 8px -4px rgba(190, 100, 120, 0.1);
+        }
+
+        .option:hover {
+            background: #fff0f5;
+            border-color: #f7aec0;
+            box-shadow: 0 8px 14px -8px #da8399;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            left: 1.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.5rem;
+            height: 1.5rem;
+            accent-color: #e06a8a;
+            margin: 0;
+            cursor: pointer;
+            box-shadow: 0 0 0 1px #f4b0c0;
+            border-radius: 50%;
+        }
+
+        .option.selected {
+            background: #ffe6ef;
+            border-color: #e27e9a;
+            box-shadow: 0 0 0 2px #f9aec4, 0 10px 18px -10px #d4577a;
+        }
+
+        .opt-prefix {
+            font-weight: 600;
+            color: #d46984;
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* ===== 操作按钮组 ===== */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 2.8rem 0 1.2rem;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid #f2b7c5;
+            color: #b1586d;
+            font-size: 1.3rem;
+            font-weight: 470;
+            padding: 1rem 2.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 8px 18px -10px #d68999, 0 0 0 1px rgba(255,240,245,0.7) inset;
+            letter-spacing: 0.5px;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: #e3829c;
+            border: 1px solid #eaa2b4;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 20px -10px #c95e7a, 0 0 0 1px #ffdae5 inset;
+        }
+
+        .btn-primary:hover {
+            background: #ec97b0;
+            border-color: #f2b1c1;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px #cf6b85, 0 0 0 1px #ffdae5 inset;
+        }
+
+        .btn:hover {
+            background: #ffe3ec;
+            border-color: #e58eaa;
+            color: #a74b60;
+            transform: translateY(-2px);
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid #e09aaa;
+            color: #b26478;
+            font-size: 1.2rem;
+            padding: 0.8rem 2.4rem;
+        }
+
+        .reset-btn:hover {
+            background: #ffe1eb;
+            border-color: #e58eaa;
+        }
+
+        /* ===== 结果区域 ===== */
+        .results-area {
+            background: #fff5f9f0;
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 2.2rem 2.5rem;
+            margin-top: 2.8rem;
+            border: 1px solid #f7cad6;
+            box-shadow: 0 20px 30px -12px #d49aa8, 0 0 0 1px #fff5fa inset;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .result-btn {
+            background: #fee7ef;
+            border: 1px solid #e6a5b7;
+            color: #a84f65;
+            font-size: 1.1rem;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 8px -4px rgba(180, 90, 100, 0.2);
+        }
+        .result-btn:hover {
+            background: #ffdae7;
+            border-color: #e27e9a;
+            transform: translateY(-2px);
+        }
+        .result-btn:active {
+            transform: translateY(0);
+        }
+
+        .results-title {
+            font-size: 1.9rem;
+            font-weight: 340;
+            color: #bd607a;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #e88aa5;
+            padding-left: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .lang-label {
+            width: 130px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #a45a6a;
+        }
+
+        .bar-container {
+            flex: 1;
+            min-width: 200px;
+            height: 36px;
+            background: #f2dbe2;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 6px rgba(170, 90, 100, 0.15);
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f49bb0, #ed7f9f, #f27a9c);
+            border-radius: 40px;
+            transition: width 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1.2rem;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            box-shadow: 0 0 10px #ffc0cb inset;
+        }
+
+        .score-value {
+            margin-left: 1.2rem;
+            font-weight: 600;
+            color: #a25266;
+            min-width: 55px;
+            text-align: right;
+            font-size: 1.1rem;
+        }
+
+        .primary-lang {
+            background: #ffe2ed;
+            border-radius: 60px;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0 0.8rem;
+            text-align: center;
+            color: #b85171;
+            font-size: 1.25rem;
+            border: 1px dashed #e693ad;
+            box-shadow: 0 4px 12px -6px #ec9eb2 inset, 0 0 0 1px #fff5fa;
+        }
+
+        .interpretation-box {
+            background: #fff6fb;
+            border-radius: 36px;
+            padding: 1.8rem 2rem 1rem;
+            margin: 1.5rem 0 1rem;
+            border: 1px solid #f7ccd9;
+            box-shadow: inset 0 1px 8px #fff5fa, 0 8px 18px -14px #cb889b;
+        }
+
+        .interpretation-title {
+            font-size: 1.6rem;
+            font-weight: 350;
+            color: #b35d78;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .interpretation-title span { font-size: 2rem; }
+
+        .lang-desc {
+            margin-bottom: 1.6rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dotted #f0b7c7;
+        }
+        .lang-desc:last-child { border-bottom: none; }
+        .lang-desc strong {
+            color: #d6577a;
+            font-weight: 600;
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .lang-desc p {
+            color: #805b64;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .footnote {
+            color: #b78794;
+            font-size: 0.95rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* ===== 联系我们区域 ===== */
+        .contact-area {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #e6b5c2;
+            text-align: center;
+        }
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #fff4f9;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            border: 1px solid #eeb4c3;
+            color: #b05870;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px -6px #d67f94;
+        }
+        .contact-link:hover {
+            background: #ffe9f2;
+            border-color: #e27e9a;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 2rem;
+            color: #d69baa;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <h1>❤️ 爱的语言测试 · 表达版</h1>
+    <div class="subhead">「爱的五种语言」—— 你更能表达爱意的方式</div>
+
+    <!-- 进度条 -->
+    <div class="global-progress">
+        <div class="progress-bar-container">
+            <div id="globalProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <span id="progressPercent" class="progress-percent">0%</span>
+        <span id="progressText" class="progress-text">0/30 已完成</span>
+    </div>
+
+    <!-- 题目容器 -->
+    <div id="questionsContainer" class="questions-list"></div>
+
+    <!-- 分页导航：上一页 + 分享按钮 -->
+    <div class="pagination">
+        <button id="prevPage" class="page-btn" disabled>◀ 上一页</button>
+        <span id="pageIndicator" class="page-indicator">第 1 / 15 页</span>
+        <button id="shareBtn" class="page-btn share-btn">🔗 分享</button>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="button-group">
+        <button class="btn btn-primary" id="calculateBtn">🔍 查看我的得分</button>
+        <button class="btn reset-btn" id="resetBtn">⟲ 重新选择</button>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div id="resultPanel" class="results-area" style="display: none;">
+        <div class="results-title">📊 你的爱语得分（你更能表达爱意的方式）</div>
+        <div class="result-actions">
+            <button class="result-btn" id="copyResultBtn">📋 复制结果</button>
+            <button class="result-btn" id="screenshotResultBtn">📸 截图保存</button>
+        </div>
+        <div id="scoreBars" class="score-bars"></div>
+        <div id="interpretation" class="interpretation-box"></div>
+        <div id="primaryMessage" class="primary-lang"></div>
+        <div class="footnote">得分越高，代表你越倾向于用这种方式表达爱。满分12分，每种语言均等出现（各12题）。</div>
+    </div>
+
+    <!-- 联系我们区域：小红书主页链接 -->
+    <div class="contact-area">
+        <a href="https://xhslink.com/m/1msMbygQxKs" target="_blank" class="contact-link">
+            <span>📕</span> 关注我的小红书 · 99万赞藏
+        </a>
+    </div>
+</div>
+<footer>✨ 每2题自动翻页 · 标准30题版本 ✨</footer>
+
+<script>
+    (function() {
+        // ----- 五种语言常量 -----
+        const LANG_KEYS = {
+            WORDS: 'words', SERVICE: 'service', GIFTS: 'gifts', TIME: 'time', TOUCH: 'touch'
+        };
+        const LANG_NAMES = {
+            [LANG_KEYS.WORDS]: '肯定的言词',
+            [LANG_KEYS.SERVICE]: '服务的行动',
+            [LANG_KEYS.GIFTS]: '接受礼物',
+            [LANG_KEYS.TIME]: '精心的时刻',
+            [LANG_KEYS.TOUCH]: '身体的接触'
+        };
+
+        // 解读数据（针对“表达爱意”版本）
+        const LANG_INTERPRETATION = {
+            [LANG_KEYS.WORDS]: {
+                title: '肯定的言词',
+                desc: '你喜欢用语言表达爱意——真诚的赞美、鼓励和感谢。你会经常告诉对方“我爱你”、“你做得真好”，这些话语是你传递情感的主要方式。',
+                advice: '• 对伴侣：你的言语有力量，继续用温暖的话语滋养关系。也可以搭配小纸条、留言，让爱意更持久。'
+            },
+            [LANG_KEYS.SERVICE]: {
+                title: '服务的行动',
+                desc: '你喜欢用行动表达爱——为对方做饭、分担家务、默默帮忙。对你来说，行动比语言更能体现你的关心。',
+                advice: '• 对伴侣：你的付出对方一定能感受到。偶尔也可以告诉对方“这是我特意为你做的”，让爱意更明确。'
+            },
+            [LANG_KEYS.GIFTS]: {
+                title: '接受礼物',
+                desc: '你喜欢用礼物传递心意。你相信精心挑选的礼物能让对方感到被重视，你享受看到对方收到惊喜时的笑容。',
+                advice: '• 对伴侣：你的心思非常细腻。可以多留意对方的小愿望，礼物不必贵重，用心最重要。'
+            },
+            [LANG_KEYS.TIME]: {
+                title: '精心的时刻',
+                desc: '你愿意为对方付出时间——专注的陪伴、放下手机的聊天、共同度过的时光。对你来说，全神贯注的陪伴就是最深情的告白。',
+                advice: '• 对伴侣：你给予的“完整注意力”非常珍贵。可以定期安排二人世界，创造专属回忆。'
+            },
+            [LANG_KEYS.TOUCH]: {
+                title: '身体的接触',
+                desc: '你习惯通过肢体接触表达爱——拥抱、牵手、拍拍肩膀。身体的亲近让你感到与对方紧密相连，也是你传递温暖的方式。',
+                advice: '• 对伴侣：你的触碰很有力量。多给ta拥抱和亲吻，让爱在肌肤之间流动。'
+            }
+        };
+
+        // ----- 修正后的标准30题（表达版，与标准版本一致）-----
+        const questions = [
+            { textA: '我喜欢对对方说“我爱你”。', typeA: LANG_KEYS.WORDS, textB: '我喜欢拥抱对方。', typeB: LANG_KEYS.TOUCH },
+            { textA: '我喜欢和伴侣单独相处。', typeA: LANG_KEYS.TIME, textB: '当伴侣帮我做事时，我希望能让他感觉到我的爱。', typeB: LANG_KEYS.SERVICE },
+            { textA: '送对方特别的礼物会让我很开心。', typeA: LANG_KEYS.GIFTS, textB: '我喜欢和伴侣一起旅行。', typeB: LANG_KEYS.TIME },
+            { textA: '我愿意帮对方做家务来表达爱。', typeA: LANG_KEYS.SERVICE, textB: '我喜欢抚触对方。', typeB: LANG_KEYS.TOUCH },
+            { textA: '当我搂着对方时，我希望他感受到我的爱。', typeA: LANG_KEYS.TOUCH, textB: '送礼物给对方惊喜是我表达爱的方式。', typeB: LANG_KEYS.GIFTS },
+            { textA: '无论去哪里，我都愿意和伴侣一起去。', typeA: LANG_KEYS.TIME, textB: '我喜欢牵着对方的手。', typeB: LANG_KEYS.TOUCH },
+            { textA: '我很珍惜送礼物给伴侣的机会。', typeA: LANG_KEYS.GIFTS, textB: '我喜欢对伴侣说“我爱你”。', typeB: LANG_KEYS.WORDS },
+            { textA: '我喜欢坐在伴侣旁边。', typeA: LANG_KEYS.TOUCH, textB: '我喜欢告诉伴侣他很漂亮/帅气。', typeB: LANG_KEYS.WORDS },
+            { textA: '能和伴侣在一起，会令我很高兴。', typeA: LANG_KEYS.TIME, textB: '送对方即使是最小的礼物，对我来说都是表达爱的方式。', typeB: LANG_KEYS.GIFTS },
+            { textA: '当伴侣告诉我他为我骄傲时，我知道这是爱的表达。', typeA: LANG_KEYS.WORDS, textB: '当伴侣帮我做事时，我愿意用行动回报。', typeB: LANG_KEYS.SERVICE },
+            { textA: '不管做什么，我都喜欢和伴侣一起做。', typeA: LANG_KEYS.TIME, textB: '我给出的支持意见，希望让对方感觉很好。', typeB: LANG_KEYS.WORDS },
+            { textA: '和言语相比，我更喜欢用行动为对方做小事。', typeA: LANG_KEYS.SERVICE, textB: '我喜欢拥抱对方。', typeB: LANG_KEYS.TOUCH },
+            { textA: '我希望自己的赞扬对对方意义重大。', typeA: LANG_KEYS.WORDS, textB: '送对方喜欢的礼物，对我来说很重要。', typeB: LANG_KEYS.GIFTS },
+            { textA: '只要是在对方身边，就会让我感觉很好。', typeA: LANG_KEYS.TIME, textB: '我喜欢帮对方按摩。', typeB: LANG_KEYS.TOUCH },
+            { textA: '我希望自己的成就能让对方感到鼓舞。', typeA: LANG_KEYS.WORDS, textB: '我愿意帮对方做一些他不喜欢做的事情。', typeB: LANG_KEYS.SERVICE },
+            { textA: '我喜欢亲吻对方。', typeA: LANG_KEYS.TOUCH, textB: '我希望对方对我所做的事情表示出真正的兴趣。', typeB: LANG_KEYS.TIME },
+            { textA: '我希望对方可以指望我帮助完成任务。', typeA: LANG_KEYS.SERVICE, textB: '当对方打开我送的礼物时，我希望他感到兴奋。', typeB: LANG_KEYS.GIFTS },
+            { textA: '我喜欢称赞对方的外表。', typeA: LANG_KEYS.WORDS, textB: '我喜欢倾听并尊重对方的想法。', typeB: LANG_KEYS.TIME },
+            { textA: '当我在对方旁边时，我忍不住要触摸他。', typeA: LANG_KEYS.TOUCH, textB: '我愿意为对方跑腿办事。', typeB: LANG_KEYS.SERVICE },
+            { textA: '我愿意为了帮助对方付出很多。', typeA: LANG_KEYS.SERVICE, textB: '我会用心为对方挑选礼物。', typeB: LANG_KEYS.GIFTS },
+            { textA: '我喜欢给对方我全部的注意力。', typeA: LANG_KEYS.TIME, textB: '我喜欢帮着在家里做清洁。', typeB: LANG_KEYS.SERVICE },
+            { textA: '我期待看到对方收到我送的礼物时的反应。', typeA: LANG_KEYS.GIFTS, textB: '我会经常告诉对方，他对我有多么重要。', typeB: LANG_KEYS.WORDS },
+            { textA: '我会通过送礼物让对方知道我有多爱他。', typeA: LANG_KEYS.GIFTS, textB: '我会主动帮助对方，不需要他开口。', typeB: LANG_KEYS.SERVICE },
+            { textA: '对方说话时我不会打断，我喜欢这样做。', typeA: LANG_KEYS.TIME, textB: '我喜欢送对方礼物。', typeB: LANG_KEYS.GIFTS },
+            { textA: '在对方累了的时候，我会主动问能帮他做些什么。', typeA: LANG_KEYS.SERVICE, textB: '我们去哪里并不重要，重要的是我只喜欢和对方一起去。', typeB: LANG_KEYS.TIME },
+            { textA: '我喜欢拥抱对方。', typeA: LANG_KEYS.TOUCH, textB: '我喜欢给对方惊喜礼物。', typeB: LANG_KEYS.GIFTS },
+            { textA: '我希望鼓励的话语能给对方信心。', typeA: LANG_KEYS.WORDS, textB: '我喜欢与对方一起看电影。', typeB: LANG_KEYS.TIME },
+            { textA: '我会用心准备最好的礼物给对方。', typeA: LANG_KEYS.GIFTS, textB: '我忍不住想要触碰对方。', typeB: LANG_KEYS.TOUCH },
+            { textA: '即使有其他事情要做，我也会先来帮助对方。', typeA: LANG_KEYS.SERVICE, textB: '当我告诉对方我很欣赏他的时候，希望他感觉很好。', typeB: LANG_KEYS.WORDS },
+            { textA: '和对方分开一段时间后，我喜欢拥抱和亲吻他。', typeA: LANG_KEYS.TOUCH, textB: '我喜欢告诉对方，我想念他。', typeB: LANG_KEYS.WORDS }
+        ];
+
+        const totalQuestions = questions.length;
+        const pageSize = 2;
+        const totalPages = Math.ceil(totalQuestions / pageSize);
+
+        let answers = new Array(totalQuestions).fill(null);
+        let currentPage = 0;
+
+        const container = document.getElementById('questionsContainer');
+        const prevBtn = document.getElementById('prevPage');
+        const shareBtn = document.getElementById('shareBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const progressFill = document.getElementById('globalProgressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressText = document.getElementById('progressText');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultPanel = document.getElementById('resultPanel');
+        const scoreBarsDiv = document.getElementById('scoreBars');
+        const interpretationDiv = document.getElementById('interpretation');
+        const primaryMsgDiv = document.getElementById('primaryMessage');
+        const copyBtn = document.getElementById('copyResultBtn');
+        const screenshotBtn = document.getElementById('screenshotResultBtn');
+
+        // 辅助函数
+        function updateProgress() {
+            const answeredCount = answers.filter(a => a !== null).length;
+            const percent = Math.round((answeredCount / totalQuestions) * 100);
+            progressFill.style.width = percent + '%';
+            progressPercent.innerText = percent + '%';
+            progressText.innerText = `${answeredCount}/${totalQuestions} 已完成`;
+        }
+
+        function isCurrentPageCompleted() {
+            const startIdx = currentPage * pageSize;
+            const endIdx = Math.min(startIdx + pageSize, totalQuestions);
+            for (let i = startIdx; i < endIdx; i++) if (answers[i] === null) return false;
+            return true;
+        }
+
+        function autoNextPageIfNeeded() {
+            if (isCurrentPageCompleted() && currentPage < totalPages - 1) {
+                setTimeout(() => {
+                    changePage(1);
+                }, 300);
+            }
+        }
+
+        function renderCurrentPage() {
+            if (!container) return;
+            const startIdx = currentPage * pageSize;
+            const endIdx = Math.min(startIdx + pageSize, totalQuestions);
+            let html = '';
+            for (let i = startIdx; i < endIdx; i++) {
+                const q = questions[i];
+                const saved = answers[i];
+                const aChecked = saved === 'a' ? 'checked' : '';
+                const bChecked = saved === 'b' ? 'checked' : '';
+                const aSel = saved === 'a' ? 'selected' : '';
+                const bSel = saved === 'b' ? 'selected' : '';
+                html += `<div class="question-card"><span class="q-num">问题 ${i+1}</span>
+                    <label class="option ${aSel}"><input type="radio" name="q${i}" value="a" ${aChecked}><span class="opt-prefix">A.</span> ${q.textA}</label>
+                    <label class="option ${bSel}"><input type="radio" name="q${i}" value="b" ${bChecked}><span class="opt-prefix">B.</span> ${q.textB}</label>
+                </div>`;
+            }
+            container.innerHTML = html;
+            for (let i = startIdx; i < endIdx; i++) {
+                document.getElementsByName(`q${i}`).forEach(r => {
+                    r.addEventListener('change', function() {
+                        const idx = i;
+                        const val = this.value;
+                        answers[idx] = val;
+                        document.getElementsByName(`q${idx}`).forEach(rad => rad.closest('.option').classList.remove('selected'));
+                        this.closest('.option').classList.add('selected');
+                        updateProgress();
+                        autoNextPageIfNeeded();
+                    });
+                });
+            }
+            updatePaginationControls();
+            updateProgress();
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updatePaginationControls() {
+            pageIndicator.innerText = `第 ${currentPage+1} / ${totalPages} 页`;
+            prevBtn.disabled = currentPage === 0;
+        }
+
+        function changePage(delta) {
+            if (delta > 0 && !isCurrentPageCompleted()) {
+                alert('请先完成当前页的所有题目，才能进入下一页。');
+                return;
+            }
+            const newPage = currentPage + delta;
+            if (newPage < 0 || newPage >= totalPages) return;
+            currentPage = newPage;
+            renderCurrentPage();
+        }
+
+        function resetAll() {
+            answers.fill(null);
+            currentPage = 0;
+            renderCurrentPage();
+            resultPanel.style.display = 'none';
+        }
+
+        function calculateScores() {
+            const unanswered = answers.reduce((acc, ans, idx) => ans === null ? acc.concat(idx+1) : acc, []);
+            if (unanswered.length) {
+                alert(`还有 ${unanswered.length} 道题未回答：第 ${unanswered.join(', ')} 题。请完成所有题目后再查看得分。`);
+                return;
+            }
+            const scores = { words:0, service:0, gifts:0, time:0, touch:0 };
+            for (let i = 0; i < totalQuestions; i++) {
+                const ans = answers[i];
+                const q = questions[i];
+                if (ans === 'a') scores[q.typeA] += 1;
+                else if (ans === 'b') scores[q.typeB] += 1;
+            }
+            renderScores(scores);
+            resultPanel.style.display = 'block';
+            resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderScores(scores) {
+            let bars = '';
+            let maxScore = -1, maxLangs = [];
+            for (let key of ['words','service','gifts','time','touch']) {
+                const score = scores[key];
+                const percent = (score/12)*100;
+                const name = LANG_NAMES[key];
+                if (score > maxScore) { maxScore = score; maxLangs = [name]; }
+                else if (score === maxScore) maxLangs.push(name);
+                bars += `<div class="score-row"><span class="lang-label">${name}</span>
+                    <div class="bar-container"><div class="bar-fill" style="width:${percent}%;">${score>0?score:''}</div></div>
+                    <span class="score-value">${score} / 12</span></div>`;
+            }
+            scoreBarsDiv.innerHTML = bars;
+            let primaryMsg = maxLangs.length===1 ? `✨ 你最主要的表达爱语是：「${maxLangs[0]}」 ✨` :
+                (maxLangs.length>1 ? `✨ 你有多样化的表达方式：${maxLangs.join('  &  ')} (并列最高) ✨` : `✨ 继续探索你的表达方式吧 ✨`);
+            primaryMsgDiv.innerText = primaryMsg;
+
+            const sorted = Object.keys(LANG_KEYS).map(k=>LANG_KEYS[k]).sort((a,b)=>scores[b]-scores[a]);
+            let interp = '<div class="interpretation-title"><span>📖</span> 爱语解读与建议（表达版）</div>';
+            for (let key of sorted) {
+                const sc = scores[key];
+                const info = LANG_INTERPRETATION[key];
+                const isTop = sc === maxScore;
+                interp += `<div class="lang-desc" style="${isTop?'background:#ffe9f2;border-radius:24px;padding:12px 16px;margin:0 -8px 16px;':''}">
+                    <strong>${info.title} (${sc}分)${isTop?' ⭐️':''}</strong><p>${info.desc}</p>
+                    <p style="color:#b85171;margin-top:8px;">${info.advice}</p></div>`;
+            }
+            interp += `<div style="margin-top:16px;font-style:italic;color:#b06378;background:#fee7f0;padding:16px;border-radius:28px;">💬 与伴侣分享你的测试结果，让对方更了解你表达爱的方式。</div>`;
+            interpretationDiv.innerHTML = interp;
+        }
+
+        function copyResultToClipboard() {
+            const scoreRows = document.querySelectorAll('.score-row');
+            const primaryText = primaryMsgDiv.innerText;
+            const interpretationText = interpretationDiv.innerText;
+            let scoreText = '';
+            scoreRows.forEach(row => {
+                const label = row.querySelector('.lang-label')?.innerText || '';
+                const value = row.querySelector('.score-value')?.innerText || '';
+                scoreText += `${label} : ${value}\n`;
+            });
+            const fullText = `📊 你的爱语得分（表达爱意的方式）\n\n${scoreText}\n✨ ${primaryText}\n\n📖 爱语解读与建议\n${interpretationText}`;
+            navigator.clipboard.writeText(fullText).then(() => {
+                alert('✅ 结果已复制到剪贴板！');
+            }).catch(() => {
+                alert('❌ 复制失败，请手动复制。');
+            });
+        }
+
+        function captureResult() {
+            const element = document.querySelector('.results-area');
+            if (!element) return;
+            html2canvas(element, {
+                scale: 1.5,
+                backgroundColor: '#fff5f9',
+                logging: false,
+                allowTaint: false,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = '爱的语言表达版结果.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }).catch(error => {
+                console.error('截图失败:', error);
+                alert('截图生成失败，请重试或使用复制功能。');
+            });
+        }
+
+        function shareLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('🔗 链接已复制到剪贴板，可以分享给好友啦！');
+            }).catch(() => {
+                alert('❌ 复制失败，请手动复制链接。');
+            });
+        }
+
+        if (copyBtn) copyBtn.addEventListener('click', copyResultToClipboard);
+        if (screenshotBtn) screenshotBtn.addEventListener('click', captureResult);
+        if (shareBtn) shareBtn.addEventListener('click', shareLink);
+
+        prevBtn.addEventListener('click', ()=>changePage(-1));
+        calculateBtn.addEventListener('click', e => { e.preventDefault(); calculateScores(); });
+        resetBtn.addEventListener('click', e => { e.preventDefault(); resetAll(); });
+
+        renderCurrentPage();
+    })();
+</script>
+</body>
+</html>
